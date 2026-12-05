@@ -4,9 +4,15 @@
 
 ### Application Overview
 
-Simply Flashcards is a Java-based application developed for the Software Engineering Project TX00EY27-3013 course.
+Simply Flashcards is a Java-based desktop application designed for making flashcards and studying them easier.
 
 Students can create flashcard sets, add individual flashcards, and study them using the application. Users can register and log in to manage their own accounts securely.
+
+The application supports five interface languages: English, Finnish, Russian, Korean, and Arabic. It also supports multilingual flashcard sets, allowing users to store and study content in different languages.
+
+The main technologies used are Java 21, JavaFX, Maven, MariaDB, Jenkins, Docker, and JDBC.
+
+The project was developed over eight two-week sprints, as part of the OTP2 Software Engineering Project course.
 
 ### Problem Summary
 
@@ -88,8 +94,85 @@ The application will use a JavaFX desktop interface and a MariaDB database to pr
 
 ---
 
-## 3. Design & Development Methodology
+## 3. Project Plan and Sprint Structure
 
+The team followed an Agile development approach using Scrum. Work was divided into eight sprints, each lasting two weeks.
+
+Trello was used to organize the product backlog, priorities, and sprint tasks. GitHub was used for version control, and documentation. Sprint reports were used to record the team's work and progress in each sprint.
+
+### Sprint Overview
+
+| Sprint | Main Focus | Goal |
+| --- | --- | --- |
+| Sprint 1 | Project planning and vision | Define the project vision, and initial plan |
+| Sprint 2 | Requirements and database | Database design, and development setup |
+| Sprint 3 | UI implementation and CI | Develop the application interface, and automated build and testing |
+| Sprint 4 | Docker containerization | Package the application and database using Docker |
+| Sprint 5 | UI localization and Kubernetes | Add support for multiple interface languages, and improve localization |
+| Sprint 6 | Database localization | Implement multilingual flashcard and flashcard set data storage |
+| Sprint 7 | Quality assurance | Perform functional and non-functional testing and evaluate code quality |
+| Sprint 8 | Documentation and finalization | Project documentation and prepare final project deliverables |
+
+### Sprint Documentation
+
+The following links point to the sprint reports in the repository: 
+- Sprint 1:
+- Sprint 2:
+- Sprint 3:
+- Sprint 4:
+- Sprint 5:
+- Sprint 6:
+- Sprint 7:
+- Sprint 8:
+
+---
+
+## 4. Sprint 1 - Project Planning and Vision
+
+Sprint 1 focused on establishing a foundation for the project.
+
+The team worked on the initial project plan and defined the project's vision, objectives, scope, and responsibilities.
+
+Main activities included:
+- Defining the problem the application aims to solve
+- Identifying the intended users and main project objectives
+- Establishing the initial project scope and planned features
+- Identifying possible project risks and constraints
+
+Documentation:
+Sprint 1 report
+Sprint 1 plan
+---
+
+## 5. Sprint 2 - Requirements and Database
+
+---
+
+## 6. Sprint 3 - UI Implementation and CI
+
+---
+
+## 7. Sprint 4 – Docker Containerization
+
+---
+
+## 8. Sprint 5 – UI Localization & Kubernetes
+
+---
+
+## 9. Sprint 6 – Database Localization
+
+---
+
+## 10. Sprint 7 - Quality Assurance
+
+---
+
+## 11. Sprint 8 – Documentation & Finalization
+
+---
+
+## 12. Design & Development Methodology
 
 ### Architecture
 
@@ -178,7 +261,7 @@ GitHub is used for source control and sharing documentation. Jenkins checks the 
 | `Diagrams` | Design diagrams |
 ---
 
-## 4. Functional Testing
+## 13. Functional Testing
 
 Testing is done using JUnit and Jacoco through Maven, but also require MariaDB for database integration.
 The project is designed to be run with Jenkins for automated tests and docker image builds.
@@ -227,13 +310,15 @@ Testing should cover:
 
 ---
 
-## 5. Setup & Execution Instructions
+## 14. Setup & Execution Instructions
 
 ### Prerequisites for running locally
 
 - Java JDK 21+
 - Maven
 - MariaDB
+- Git
+- IDE, such as IntelliJ IDEA (optional)
 
 ### Run Locally
 
@@ -267,7 +352,7 @@ docker compose up -d --no-build
 
 ---
 
-## 6. Authors
+## 15. Authors and Course
 
 ### Team members:
 
@@ -275,3 +360,7 @@ docker compose up -d --no-build
 - Juli Javanainen - Database creation and development, SQL query writing, DB schema and ER design, Jenkinsfile
 - Tuomas Kolari - Database development, Document creation and updation, Docker, Diagrams
 - Olivia Toratti - Frontend Development, JavaFX GUI Development, UI Design, Application Testing
+
+### Course Information:
+OTP2 - Software Engineering Project (TX00EY27-3013)
+Fall semester, 2026
