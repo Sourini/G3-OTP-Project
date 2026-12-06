@@ -118,7 +118,7 @@ The team used SonarQube to review code quality and identify maintainability and 
 
 The [test plan](Documents/sprint7-test-plan.md) covers functional workflows and non-functional checks such as usability, localization, startup, and stability. See the [Maven test output](Documents/s7mvntest.png), [bug tracker](Documents/BugTracker.md), [heuristic evaluation](Documents/Heuristic%20Evaluation%20Summary%20G3%20%281%29.pdf), [combined UAT results](Documents/sprint7-combined-uat-summary%283%29.md), and [Sprint 7 report](Documents/Sprint_Reports/Sprint_7/Sprint7_report.md).
 
-## 11. Sprint 8 – Documentation & Finalization
+## 11. Sprint 8 – [Sprint 8 Trello board](https://trello.com/b/o16oEcbH/sprint8g3)
 
 Planning: A Trello board has not been set up yet.
 
