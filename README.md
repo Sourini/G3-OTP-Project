@@ -122,7 +122,11 @@ The [test plan](Documents/sprint7-test-plan.md) covers functional workflows and 
 
 Planning: [Sprint 8 Trello board](https://trello.com/b/o16oEcbH/sprint8g3)
 
-Sprint 8 brings the project documentation, run instructions, test evidence, and final presentation together. The Sprint 8 planning and review reports can be linked here once added to the repository.
+- **GitHub documentation:** The team finalized the README using the course template. The [documentation index](Documents/README.md) brings together sprint reviews, ER and UML diagrams, code review and refactoring records, heuristic evaluation, and UAT results. The setup, testing, and localization sections serve as the user guide.
+- **Final presentation:** The team prepared the 25-minute presentation using the course template, with a live application demo and a section for each member to explain and demonstrate their contribution.
+- **Individual review:** Team members submitted their individual self- and peer-review forms.
+
+### Final system architecture
 
 ```mermaid
 flowchart LR
