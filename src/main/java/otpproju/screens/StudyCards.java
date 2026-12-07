@@ -95,6 +95,8 @@ public class StudyCards {
                         I18n.t("studyCards.title")
                 );
 
+        UIComponents.useFontForDisplayedText(setTitle);
+
         setTitle.textProperty().addListener(
                 (observable, oldText, newText) ->
                         setTitle.setNodeOrientation(
@@ -189,6 +191,8 @@ public class StudyCards {
                         I18n.t("studyCards.cardLabel1") +
                                 I18n.t("studyCards.cardLabel2")
                 );
+
+        UIComponents.useFontForDisplayedText(cardText);
 
         cardText.textProperty().addListener(
                 (observable, oldText, newText) ->
@@ -389,7 +393,7 @@ public class StudyCards {
                 I18n.t("studyCards.title")
         );
 
-        scene.getRoot().setNodeOrientation(I18n.getOrientation());
+        UIComponents.applyInterfaceLocale(scene.getRoot());
         stage.setScene(scene);
         stage.show();
     }

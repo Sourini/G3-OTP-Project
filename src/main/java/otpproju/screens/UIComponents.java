@@ -1,9 +1,11 @@
 package otpproju.screens;
 
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.util.StringConverter;
+import otpproju.config.I18n;
 import otpproju.model.FlashcardSet;
 
 // Provides reusable JavaFX components to maintain consistent
@@ -11,6 +13,32 @@ import otpproju.model.FlashcardSet;
 public final class UIComponents {
 
     private UIComponents() {}
+
+    static void applyInterfaceLocale(Parent root) {
+        root.setNodeOrientation(I18n.getOrientation());
+        applyInterfaceFont(root);
+    }
+
+    static void applyInterfaceFont(Parent root) {
+        root.getStyleClass().remove("korean-font");
+        if ("ko".equals(I18n.getLocale().getLanguage())) {
+            root.getStyleClass().add("korean-font");
+        }
+    }
+
+    static void useFontForDisplayedText(Label label) {
+        applyDisplayedTextFont(label, label.getText());
+        label.textProperty().addListener((observable, oldText, newText) ->
+                applyDisplayedTextFont(label, newText));
+    }
+
+    private static void applyDisplayedTextFont(Label label, String text) {
+        boolean hasHangul = text != null && text.codePoints().anyMatch(
+                cp -> Character.UnicodeScript.of(cp) == Character.UnicodeScript.HANGUL);
+
+        label.getStyleClass().removeAll("korean-font", "default-content-font");
+        label.getStyleClass().add(hasHangul ? "korean-font" : "default-content-font");
+    }
 
     public static ComboBox<FlashcardSet> flashcardSetSelector() {
         ComboBox<FlashcardSet> selector = new ComboBox<>();

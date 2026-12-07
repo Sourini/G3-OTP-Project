@@ -336,7 +336,7 @@ public class CreateCard {
 
         );
 
-        scene.getRoot().setNodeOrientation(I18n.getOrientation());
+        UIComponents.applyInterfaceLocale(scene.getRoot());
         stage.setScene(scene);
         stage.show();
     }

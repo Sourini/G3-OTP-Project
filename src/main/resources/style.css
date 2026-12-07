@@ -4,7 +4,15 @@
             #4facfe,
             #00f2fe
     );
-    -fx-font-family: "System";
+    -fx-font-family: "DejaVu Sans";
+}
+
+.root.korean-font, .korean-font {
+    -fx-font-family: "Noto Sans CJK KR";
+}
+
+.default-content-font {
+    -fx-font-family: "DejaVu Sans";
 }
 
 /* TOP BAR */

@@ -232,7 +232,7 @@ public class Register {
         );
 
         stage.setTitle(I18n.t("register.title"));
-        scene.getRoot().setNodeOrientation(I18n.getOrientation());
+        UIComponents.applyInterfaceLocale(scene.getRoot());
         stage.setScene(scene);
         stage.show();
     }

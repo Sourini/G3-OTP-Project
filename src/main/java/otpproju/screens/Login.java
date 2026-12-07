@@ -66,6 +66,7 @@ public class Login {
             Locale selected = languageSelector.getValue();
             if (selected != null && !selected.equals(I18n.getLocale())) {
                 I18n.setLocale(selected);
+                UIComponents.applyInterfaceFont(languageSelector.getScene().getRoot());
                 stage.setTitle(I18n.t("app.title"));
             }
         });
@@ -180,6 +181,7 @@ public class Login {
         root.nodeOrientationProperty().bind(Bindings.createObjectBinding(
                 I18n::getOrientation, I18n.localeProperty()
         ));
+        UIComponents.applyInterfaceFont(root);
         stage.setScene(scene);
         stage.show();
     }
