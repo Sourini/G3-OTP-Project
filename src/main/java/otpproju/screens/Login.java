@@ -1,16 +1,20 @@
 package otpproju.screens;
 
+import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
 import otpproju.model.User;
 import otpproju.repository.UserRepository;
 import otpproju.service.UserService;
 import otpproju.config.I18n;
 import javafx.geometry.NodeOrientation;
+import java.util.Locale;
 import java.util.function.BiConsumer;
 
 // Displays the login screen and handles user authentication.
@@ -36,42 +40,67 @@ public class Login {
     // login validation, and navigation to registration.
     public void show(Stage stage) {
 
-        Label appTitle = new Label(I18n.t("app.title"));
+        Label appTitle = new Label();
+        appTitle.textProperty().bind(I18n.bind("app.title"));
         appTitle.getStyleClass().add("app-title");
 
-        Label title = UIComponents.pageTitle(
-                I18n.t("login.title")
-        );
+        ComboBox<Locale> languageSelector = new ComboBox<>();
+        languageSelector.setId("login-language-selector");
+        languageSelector.getItems().setAll(I18n.getSupportedLocales());
+        languageSelector.setConverter(new StringConverter<Locale>() {
+            @Override
+            public String toString(Locale locale) {
+                return locale == null ? "" : locale.getDisplayLanguage(locale);
+            }
 
-        Label description = new Label(
-                I18n.t("login.description")
-        );
+            @Override
+            public Locale fromString(String text) {
+                throw new UnsupportedOperationException("Language selector is not editable");
+            }
+        });
+        languageSelector.setValue(I18n.getLocale());
+        languageSelector.setPrefWidth(140);
+        languageSelector.getStyleClass().add("language-selector");
+        languageSelector.accessibleTextProperty().bind(I18n.bind("login.language"));
+        languageSelector.setOnAction(event -> {
+            Locale selected = languageSelector.getValue();
+            if (selected != null && !selected.equals(I18n.getLocale())) {
+                I18n.setLocale(selected);
+                stage.setTitle(I18n.t("app.title"));
+            }
+        });
+
+        Label title = UIComponents.pageTitle("");
+        title.textProperty().bind(I18n.bind("login.title"));
+
+        Label description = new Label();
+        description.textProperty().bind(I18n.bind("login.description"));
 
         // EMAIL
         TextField emailField = new TextField();
         emailField.setNodeOrientation(
                 NodeOrientation.LEFT_TO_RIGHT
         );
-        emailField.setPromptText(I18n.t("login.email"));
+        emailField.promptTextProperty().bind(I18n.bind("login.email"));
         emailField.setPrefHeight(45);
 
         // PASSWORD
         PasswordField passwordField = new PasswordField();
-        passwordField.setPromptText(I18n.t("login.password"));
+        passwordField.promptTextProperty().bind(I18n.bind("login.password"));
         passwordField.setPrefHeight(45);
 
         // REGISTER HYPERLINK / LOGIN
-        Button loginButton = UIComponents.primaryButton(
-                I18n.t("login.button")
-        );
+        Button loginButton = UIComponents.primaryButton("");
+        loginButton.textProperty().bind(Bindings.createStringBinding(
+                () -> I18n.t(loginButton.isDisable() ? "login.buttonLoading" : "login.button"),
+                loginButton.disableProperty(), I18n.localeProperty()
+        ));
 
-        Label registerText = new Label(
-                I18n.t("login.noAccount")
-        );
+        Label registerText = new Label();
+        registerText.textProperty().bind(I18n.bind("login.noAccount"));
 
-        Hyperlink registerLink = new Hyperlink(
-                I18n.t("login.registerAccount")
-        );
+        Hyperlink registerLink = new Hyperlink();
+        registerLink.textProperty().bind(I18n.bind("login.registerAccount"));
 
         // CHECK EMAIL+PASSWORD VALIDITY
         loginButton.setOnAction(e -> {
@@ -89,7 +118,6 @@ public class Login {
             }
 
             loginButton.setDisable(true);
-            loginButton.setText(I18n.t("login.buttonLoading"));
 
             try {
                 User user = userService.login(
@@ -97,12 +125,10 @@ public class Login {
                         password
                 );
                 loginButton.setDisable(false);
-                loginButton.setText(I18n.t("login.button"));
                 onLoginSuccess.accept(user, stage);
             } catch (Exception ex) {
 
                 loginButton.setDisable(false);
-                loginButton.setText(I18n.t("login.button"));
                 showAlert(
                         Alert.AlertType.ERROR,
                         I18n.t("login.failed.title"),
@@ -123,7 +149,6 @@ public class Login {
 
         box.getChildren().addAll(
                 appTitle,
-                new Label(""),
                 title,
                 description,
                 new Label(""),
@@ -135,9 +160,11 @@ public class Login {
                 registerLink
         );
 
-        VBox root = new VBox(box);
-
-        root.setAlignment(Pos.CENTER);
+        StackPane root = new StackPane(box, languageSelector);
+        languageSelector.setMaxSize(ComboBox.USE_PREF_SIZE, ComboBox.USE_PREF_SIZE);
+        // JavaFX mirrors this alignment when the root switches to right-to-left.
+        StackPane.setAlignment(languageSelector, Pos.TOP_RIGHT);
+        StackPane.setMargin(languageSelector, new Insets(16));
 
         Scene scene = new Scene(
                 root,
@@ -150,7 +177,9 @@ public class Login {
         );
 
         stage.setTitle(I18n.t("app.title"));
-        scene.getRoot().setNodeOrientation(I18n.getOrientation());
+        root.nodeOrientationProperty().bind(Bindings.createObjectBinding(
+                I18n::getOrientation, I18n.localeProperty()
+        ));
         stage.setScene(scene);
         stage.show();
     }
