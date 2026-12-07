@@ -1,140 +1,83 @@
 # Simply Flashcards
 
-## 1. Project Overview & Objectives
+## 1. Project Title & Overview
 
-### Application Overview
+Simply Flashcards is a desktop application for creating and studying personal flashcard sets.
+It helps learners organize study material and review it in their preferred language.
+Its primary users are students and other learners who want to create their own study sets.
+The application uses Java 21, JavaFX, and MariaDB, with Maven for builds and tests.
+The project ran for 16 weeks, organized into eight two-week sprints.
 
-Simply Flashcards is a Java-based application developed for the Software Engineering Project TX00EY27-3013 course.
+## 2. Product Vision
 
-Students can create flashcard sets, add individual flashcards, and study them using the application. Users can register and log in to manage their own accounts securely.
+Give learners a simple way to put their study material in one place and review it in the language that suits them.
 
-### Problem Summary
+- Register, sign in, and access your own flashcard sets.
+- Create sets and add question-and-answer cards in one or more languages.
+- Study a set by revealing answers and moving between cards.
+- Change the interface language independently of the language used to study a set.
 
-There’s a need for efficient, easy-to-use software to help with studying. Traditional
-flashcards are a great way to study but can easily become a hassle to manage.
+For this project, success means a learner can sign in, create and study a multilingual set, and retrieve it later. The team should also be able to build and test the app from a fresh checkout. Shared sets, quizzes, and progress statistics were longer-term ideas outside this release.
 
-The goal of the project is to create an application that lets users easily create, study, share, and modify flashcards and also track their progress and stats. The application will use a
-database to store users, flashcards, and stats.
+## 3. Project Plan & Sprint Structure
 
-### Intended Users
+The team used Scrum with two-week sprints. Trello held the product and sprint backlogs, Discord was used for communications and sharing progress and GitHub held the code and sprint evidence. Each subsection below describes its sprint goal and links the planning or review material available in the repository.
 
-The application has two primary users:
+## 4. Sprint 1 – Project Planning & Vision
 
-- Students - create, manage, and study their own flashcards.
-- Teachers - create and manage their cards, and share card sets and quizzes
+Planning: [Sprint 1 Trello board](https://trello.com/b/INADndXl).
 
-### Features
+The team defined the problem, target users, project vision, scope, risks, and responsibilities, then used the backlog to organize work. The product vision above captures the project's direction; the [Sprint 1 report](Documents/Sprint_Reports/Sprint_1/sprint1_report.md) records the planning contributions.
 
-- User registration and login.
-- Create flashcard sets.
-- Add flashcards to sets.
-- View personal flashcard sets.
-- Study flashcards.
-- Show answers and move between cards.
-- Database storage for users, flashcard sets, and flashcards.
-- Responsive desktop UI.
+## 5. Sprint 2 – Requirements & Database
 
-### Product Vision
+Planning: [Sprint 2 Trello board](https://trello.com/b/JkzLrK6s).
 
-#### Vision statement
+The core requirements were account registration and sign-in, personal flashcard sets, and a study flow. The [use-case diagram](Diagrams/usecase.png) shows the user interactions, and the [ER diagram](Diagrams/updated-er.png) shows the final data relationships.
 
-Our vision is to create a simple and user-friendly flashcard application that allows for effective and organized studying. The application allows students to create, manage, and study their own flashcard sets.
+MariaDB stores accounts, sets and cards. JUnit tests cover model and service behavior and validation; repository integration tests exercise database access. See the [Sprint 2 report](Documents/Sprint_Reports/sprint_2/sprint2_report.md).
 
-The application will use a JavaFX desktop interface and a MariaDB database to provide persistent storage for user accounts, flashcards, flashcard sets, quizzes, and learning statistics.
-
-#### Project Objectives
-
-- Develop a functional desktop application with an easy-to-use GUI.
-- Implement flashcard management for creating, managing, and deleting cards and card sets.
-- Implement progress tracking that users can review.
-- Provide secure registration and login for users.
-- Implement persistent data storage using MariaDB.
-
-#### Future Development
-
-- Separate teacher and student accounts
-- Quiz functionality and reviewing progress
-- Modifying and deleting cards
-- Sharing card sets
-
----
-
-## 2. Technology Stack & Dependencies
-
-### Technologies Used
-
-*Development*
-
-- Java
-- JavaFX
-- Maven
-- IntelliJ IDEA
-
-*Database*
-
-- MariaDB
-- HeidiSQL
-
-*Security*
-
-- Bcrypt for password hashing
-
-*DevOps and Tools*
-
-- Jenkins
-- Docker
-- GitHub
-- Trello
-
----
-
-## 3. Design & Development Methodology
-
-
-### Architecture
-
-The application's architecture is layered like this:
-
-1. **Screens:** JavaFX based User Interface for the application.
-2. **Services:** implement rules, validation, authentication, and ownership checks.
-3. **Repositories:** execute database operations through JDBC.
-4. **Models:** represent models for users, flashcard sets, and flashcards.
-5. **Configuration:** provides database connections and shared application services.
-
-The main interaction flow:
-
-JavaFX screen → service → repository → MariaDB
-
-### Database Design
-
-The database contains three main tables:
+The database contains three core tables and two translation tables:
 
 - `users`: account details, account types and password hashes.
 - `flashcard_sets`: flashcard sets and their data associated with their owners.
 - `flashcards`: questions and answers associated with sets.
+- `flashcard_set_translations`: localized set names and descriptions.
+- `flashcard_translations`: localized card questions and answers.
 
 A user can own multiple sets, and each set can contain multiple cards. Cascading deletion removes dependent records when their parent is deleted.
 
 The database schema is defined in:
 
-`src/main/java/otpproju/flashcard_app_schema.sql`
+[flashcard_app_schema.sql](src/main/java/otpproju/flashcard_app_schema.sql)
 
-## Database localization
+## 6. Sprint 3 – UI Implementation & CI
 
-When creating a flashcard set, select one or more supported content languages: English (`en`), Finnish (`fi`), Korean (`ko`), Arabic (`ar`), and Russian (`ru`). Enter a name and description for each. With one language, the app selects it as the default automatically; with multiple languages, choose a default.
+Planning: The team did not create a Trello board for this sprint.
 
-In **Create a Card**, select a set and enter a question and answer in each of its configured languages. In **Study Cards**, sets with multiple languages show a selector with only their supported languages. The app initially selects the interface language if available, or the set default otherwise. Changing the study language changes the card content and study title without changing the interface language. If a requested card translation is missing, the app shows the default question and answer.
+The JavaFX desktop interface provides registration, sign-in, a dashboard, set and card creation, and study screens. The UI calls services for validation and application rules; repositories handle JDBC access to MariaDB.
 
-The Question and answer are stored in `flashcard_translations`. The set default is recorded in `flashcard_sets.default_language_code`, and set titles and descriptions are stored by language in `flashcard_set_translations`. The translation tables use `utf8mb4`. The app determines reading direction from displayed text, so Arabic content can be read with English menus.
+The [Jenkins pipeline](Jenkinsfile) builds with Maven, runs JUnit tests, and publishes test results and a JaCoCo coverage report. Coverage helps the team spot untested behavior. [GitHub Actions](.github/workflows/jacoco-pages.yml) also runs verification on pushes to `main`, and GitHub Pages hosts the coverage report. See the [Sprint 3 report](Documents/Sprint_Reports/sprint_3/sprint3_report.md).
 
-### Design Diagrams
+- maven is called using the name `maven3`
+- mariadb credentials should be saved under ID `flashcard-db`
+- dockerhub credentials should be saved under ID `dockerhub`
+- Required plugins: `HTML Publisher plugin`, `Docker Pipeline`, `Jacoco`
+- Set the Jenkins global environment variable `DOCKERHUB_REPO` to the target repository, such as `sourini/g3-flashcard-app`. Docker must be available to the Windows agent.
+- Enable `PUSH_IMAGE` when you want to publish the build-number tag and `latest`; publishing is off by default.
+- For SonarQube analysis, configure the `SonarQubeServer` installation and the `sqtoken` secret-text credential. Check the analysis stage separately from the overall build result.
+- Jenkins checks for repository changes every 20 minutes.
 
-- [Entity-relationship diagram](Diagrams/updated-er.png)
-![er diagram image](https://github.com/Sourini/G3-OTP-Project/blob/main/Diagrams/updated-er.png?raw=true)
-- [Database schema diagram](Diagrams/dbschema2.png)
-![db schema image](https://github.com/Sourini/G3-OTP-Project/blob/main/Diagrams/dbschema2.png?raw=true)
-- [Use-case diagram](Diagrams/usecase.png)
-![usecase image](https://github.com/Sourini/G3-OTP-Project/blob/main/Diagrams/uu%C3%A4m%C3%A4lkakkone.png?raw=true)
+
+## 7. Sprint 4 – Docker Containerization
+
+Planning: The team did not create a Trello board for this sprint.
+
+The [Dockerfile](dockerfile) builds and packages the JavaFX app. [Docker Compose](compose.yaml) runs the app and MariaDB as separate services, waits for the database to be healthy, and keeps database data in a named volume. This gives the team a repeatable environment for development, testing, and demos. See the [Sprint 4 report](Documents/Sprint_Reports/sprint_4/sprint4_report.md) and [run instructions](#12-how-to-run-the-project).
+
+## 8. Sprint 5 – UI Localization & Kubernetes
+
+Planning: [Sprint 5 Trello board](https://trello.com/b/6ad640918021bf2e40d875ea).
 
 ### UI Localization
 
@@ -149,129 +92,111 @@ The application supports five languages, that the user can choose between using 
 | Finnish | fi | left-to-right |
 
 
-#### Current Localization Status 
-- Language selector is implemented.
-- Available language options are English, Russian, Korean, Arabic and Finnish.
-- UI updates when selecting a language.
-- Right-to-left support for Arabic (and any other RTL language) has been implemented through the Bidi and MessageFormat libraries.
+After signing in, use the language selector on the dashboard to change the interface language. In **Study Cards**, use the separate study-language selector to change card content without changing the menus.
+
+Interface translations are loaded by [I18n.java](src/main/java/otpproju/config/I18n.java) from the [resource bundles](src/main/resources). JavaFX node orientation controls the Arabic layout, and Java's bidirectional text handling determines reading direction for card content.
+
+The reproducible deployment documented here uses Docker Compose. See the [Sprint 5 report](Documents/Sprint_Reports/sprint_5/sprint5_report.md).
+
+## 9. Sprint 6 – Database Localization
+
+Planning: [Sprint 6 Trello board](https://trello.com/b/t7Y8XsQk).
+
+When creating a flashcard set, select one or more supported content languages: English (`en`), Finnish (`fi`), Korean (`ko`), Arabic (`ar`), and Russian (`ru`). Enter a name and description for each. With one language, the app selects it as the default automatically; with multiple languages, choose a default.
+
+In **Create a Card**, select a set and enter a question and answer in each of its configured languages. In **Study Cards**, sets with multiple languages show a selector with only their supported languages. The app initially selects the interface language if available, or the set default otherwise. Changing the study language changes the card content and study title without changing the interface language. If a requested card translation is missing, the app shows the default question and answer.
+
+The Question and answer are stored in `flashcard_translations`. The set default is recorded in `flashcard_sets.default_language_code`, and set titles and descriptions are stored by language in `flashcard_set_translations`. The translation tables use `utf8mb4`. The app determines reading direction from displayed text, so Arabic content can be read with English menus.
+
+Validate the design by creating a multilingual set, saving translated cards, reopening the set, and switching study languages. Check Arabic text direction and verify that a missing translation falls back to the set's default. See the [localization plan](Documents/database-localization-plan.md), [acceptance test plan](Documents/s7testtablet.odt), and [Sprint 6 report](Documents/Sprint_Reports/sprint_6/sprint6_report.md).
+
+## 10. Sprint 7 – Quality Assurance
+
+Planning: [Sprint 7 Trello board](https://trello.com/b/3UnpQikl).
+
+The team used SonarQube to review code quality and identify maintainability and reliability issues. The goal was to address important findings, simplify the code, and preserve behavior through regression testing. The [statistical code review](Documents/Statistical%20Code%20Review%20Report.odt) contains analysis evidence.
+
+The [test plan](Documents/sprint7-test-plan.md) covers functional workflows and non-functional checks such as usability, localization, startup, and stability. See the [Maven test output](Documents/s7mvntest.png), [bug tracker](Documents/BugTracker.md), [heuristic evaluation](Documents/Heuristic%20Evaluation%20Summary%20G3%20%281%29.pdf), [combined UAT results](Documents/sprint7-combined-uat-summary%283%29.md), and [Sprint 7 report](Documents/Sprint_Reports/Sprint_7/Sprint7_report.md).
+
+## 11. Sprint 8 – Documentation & Finalization
+
+Planning: [Sprint 8 Trello board](https://trello.com/b/o16oEcbH/sprint8g3)
+
+- **GitHub documentation:** The team finalized the README using the course template. The [documentation index](Documents/README.md) brings together sprint reviews, ER and UML diagrams, code review and refactoring records, heuristic evaluation, and UAT results. The setup, testing, and localization sections serve as the user guide.
+- **Final presentation:** The team prepared the 25-minute presentation using the course template, with a live application demo and a section for each member to explain and demonstrate their contribution.
+- **Individual review:** Team members submitted their individual self- and peer-review forms.
+
+### Final system architecture
+
+```mermaid
+flowchart LR
+    UI[JavaFX screens] --> Services[Java services]
+    Services --> Repos[Repositories]
+    Repos --> DB[MariaDB]
+    UI --> Bundles[UI resource bundles]
+```
 
 
-### Development Process
+The desktop application uses local Java services and JDBC rather than a separate HTTP API. The [database schema diagram](Diagrams/dbschema2.png), [activity diagram](Diagrams/aktiviteettikaavio9696-3.pdf), and [UML project source](Diagrams/g3opt2uml2.mdj) supplement the architecture overview. For user instructions, see [UI Localization](#ui-localization) and the [run instructions](#12-how-to-run-the-project).
 
-The team uses Scrum for working on the project. We used Trello to track the product backlog, priorities, and sprint tasks.
-
-GitHub is used for source control and sharing documentation. Jenkins checks the repo for changes and runs automated verification and docker image creation.
-
-
-### Project Structure
-
-| Directory | Purpose |
-|---|---|
-| `src/main/java/otpproju/config` | Database configuration and shared services |
-| `src/main/java/otpproju/model` | Domain models |
-| `src/main/java/otpproju/repository` | Database operations |
-| `src/main/java/otpproju/screens` | JavaFX interface |
-| `src/main/java/otpproju/service` | Business logic |
-| `src/main/resources` | Application resources, including styling and localization files |
-| `src/test/java/otpproju` | Automated tests |
-| `Documents` | Project documentation and sprint reports |
-| `Diagrams` | Design diagrams |
----
-
-## 4. Functional Testing
-
-Testing is done using JUnit and Jacoco through Maven, but also require MariaDB for database integration.
-The project is designed to be run with Jenkins for automated tests and docker image builds.
-The project also automatically runs tests on github pages each time a new push arrives to main.
-[Link to github pages code coverage report](https://sourini.github.io/G3-OTP-Project/)
-
-### Additional steps to setup Jenkins
-
-- maven is called using the name `maven3`
-- mariadb credentials should be saved under ID `flashcard-db`
-- dockerhub credentials should be saved under ID `dockerhub`
-- Required plugins: `HTML Publisher plugin`, `Docker Pipeline`, `Jacoco`
-- Jenkins polls the repo every 5 minutes for updates.
-
-### Run tests locally
-
-From the project root directory, run: `mvn test`. This runs the available unit tests for the application.
-
-### Full verification
-
-To build the project and run the tests, use: `mvn clean verify`
-
-The tests cover important functionalities:
-
-- User registration and login
-- Password security
-- Database operations
-- Flashcard creation and management
-- User data separation
-- Application functionality
-- Input validation
-
-### Localization Testing
-
-Localization testing verifies that the application displays the correct
-translations when users change the selected language.
-
-Testing should cover:
-- Switching between all five supported languages.
-- Checking that interface text updates correctly.
-- Checking for missing or untranslated strings.
-- Verifying that special characters display correctly.
-- Testing Russian, Korean, and Arabic character rendering.
-- Checking Arabic text alignment and documenting the current RTL limitation.
-- Verifying that language selection does not break existing application functionality.
-
----
-
-## 5. Setup & Execution Instructions
+## 12. How to Run the Project
 
 ### Prerequisites for running locally
 
 - Java JDK 21+
 - Maven
 - MariaDB
+- Git
+- IDE, such as IntelliJ IDEA (optional)
 
 ### Run Locally
 
 1. Clone the repository.
-2. Set up the MariaDB database using the provided database script located in `src/main/java/otpproju/flashcard_app_schema.sql`.
+2. Set up the MariaDB database using the provided database script located in [flashcard_app_schema.sql](src/main/java/otpproju/flashcard_app_schema.sql).
 3. Configure the database connection in the project. Rename the provided .env.example to .env and edit your mariadb credentials in it.
 4. Open the project root in console and build the project using Maven: `mvn clean install`
 5. Run the JavaFX application: `mvn javafx:run`
 6. The application will launch and can be used through the JavaFX interface.
 
-### Additional prerequisites for running the up to date docker image
+### Run with Docker Compose on Windows
 
-- Docker
-- Xming
-- Local Java and MariaDB installations are only needed for running outside Docker.
+1. Start Docker Desktop and Xming. The app container sends its JavaFX window to the Windows host through `DISPLAY=host.docker.internal:0.0`.
+2. Copy `.env.example` to `.env` and set `DOCKER_DB_PASSWORD` and `DOCKER_DB_ROOT_PASSWORD`. Compose configures the app's database connection automatically.
+3. From the repository root, pull the [published app image](https://hub.docker.com/r/sourini/g3-flashcard-app) and start both services:
 
-### Running the docker image
-
-1. Clone the repository
-2. Rename the provided .env.example file to .env and edit with your credentials
-3. Open the project root in console
-4. run the following commands:
-
-```
+```sh
 docker compose pull app
 docker compose up -d --no-build
 ```
 
-5. To stop, run
-`docker compose down`
+To build from the local checkout instead, run `docker compose up -d --build`. To stop both services, run `docker compose down`. The named database volume is retained, and the schema initialization script runs when MariaDB initializes a fresh volume.
 
----
+## 13. Testing Instructions
 
-## 6. Authors
+From the repository root, run `mvn test` to execute the test suite. Configure the MariaDB test database and credentials as described in the run instructions before running database integration tests. Run `mvn clean verify` for a clean build and verification.
+
+Open the local coverage report at `target/site/jacoco/index.html`, or view the [published JaCoCo report](https://sourini.github.io/G3-OTP-Project/). For manual checks and timing scenarios, use the [Sprint 7 test plan](Documents/sprint7-test-plan.md).
+
+## 14. Repository Structure
+
+| Path | Purpose |
+| --- | --- |
+| [src/main/java/otpproju](src/main/java/otpproju) | JavaFX screens, services, repositories, models, and database schema |
+| [src/main/resources](src/main/resources) | Interface translations and styling |
+| [src/test/java](src/test/java) | Automated tests |
+| [Documents](Documents) | Project documentation |
+| [Diagrams](Diagrams) | Architecture and design diagrams |
+| [Jenkinsfile](Jenkinsfile), [dockerfile](dockerfile), [compose.yaml](compose.yaml) | Build, testing, and container configuration |
+
+## 15. Authors
 
 ### Team members:
 
-- Frans Rastas - Backend dev, Testing, Maven, Jenkins, Docker, Documentation, Troubleshooting
 - Juli Javanainen - Database creation and development, SQL query writing, DB schema and ER design, Jenkinsfile
 - Tuomas Kolari - Database development, Document creation and updation, Docker, Diagrams
+- Frans Rastas - Backend dev, Testing, Maven, Jenkins, Docker, Documentation, Troubleshooting
 - Olivia Toratti - Frontend Development, JavaFX GUI Development, UI Design, Application Testing
+
+### Course Information:
+OTP2 - Software Engineering Project (TX00EY27-3013)
+Fall semester, 2026
